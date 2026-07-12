@@ -2,24 +2,38 @@
 
 > Everyday objects, made to be kept.
 
-A concept client site — part of the [Nathan AI Solutions](https://github.com/Nayphilim) portfolio,
-showcasing a production-quality build in a specific modern stack.
+A concept homeware storefront — part of the
+[Nathan AI Solutions](https://github.com/Nayphilim) portfolio.
 
-**Stack:** Next.js 16 (App Router) + TypeScript
+**Stack:** Next.js 16 (App Router) + TypeScript + Zustand, exported to static HTML.
 
 ## About
 
-A small-batch homeware store sourced from independent makers — calm, editorial, considered. The most feature-complete prototype: catalog, cart, command-palette search, and a simulated checkout.
+The most feature-complete prototype in the set: a small-batch homeware store with eight views —
+home, shop (category filter + price sort), product detail (variant + quantity), collections,
+journal, about, checkout, and order confirmation — plus a slide-in cart drawer, a ⌘K command-palette
+search, a free-shipping progress bar (£60), and toasts.
 
-## Status
+Everything is client-side and static: the 12-product catalog is typed local data, cart and UI state
+live in a Zustand store, and there is no backend, database, or real payment. Product pages are
+prerendered with `generateStaticParams`; the whole site is exported to plain HTML.
 
-🚧 **In progress.** This repository is initialised; the full build lands in its portfolio
-phase. The live demo will be linked here once deployed.
+## Develop
+
+```bash
+npm install
+make dev      # Next dev server (http://localhost:3000)
+make lint     # eslint + prettier
+make test     # vitest (catalog + cart logic)
+make build    # static export → out/
+```
 
 ## Notes
 
-- The brand, copy, and imagery are fictional concept work created for portfolio purposes.
-- Any photography is used under the Unsplash license and credited in `CREDITS.md`.
+- Brand and copy are fictional concept work for portfolio purposes.
+- Photography is from Unsplash (optimised into `public/img/`); see `CREDITS.md`.
+- Images use plain `<img>` rather than `next/image`: the catalog is fully static and prerendered,
+  so runtime optimisation is moot (and disabled anyway under `output: export`).
 
 ## License
 
