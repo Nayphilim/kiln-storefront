@@ -171,6 +171,32 @@ button {
   }
 }
 
+/* ---- Mobile nav (collapse to hamburger below 760px, per the mock) ---- */
+.nav-mobile-menu {
+  display: none;
+}
+@media (max-width: 760px) {
+  .nav-hamburger {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-desktop-links,
+  .nav-search-inline,
+  .nav-account {
+    display: none !important;
+  }
+  .nav-mobile-menu {
+    display: flex;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  nav {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
 .product-detail {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
